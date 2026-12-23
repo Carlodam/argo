@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Argo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f2f4f3" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0e1210" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Argo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-180.png">
+<style>
+:root{color-scheme:light dark;--piano:#f2f4f3;--carta:#fff;--inchiostro:#16201b;--secondo:#56635c;--bordo:#8b9790;--agente:#0f7a4d;--su-agente:#fff;--giu:#b3261e}
+@media (prefers-color-scheme:dark){:root{--piano:#0e1210;--carta:#161b18;--inchiostro:#e8edea;--secondo:#9ba8a1;--bordo:#66736c;--agente:#3dbb83;--su-agente:#07130d;--giu:#f28b82}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--piano);color:var(--inchiostro);font:16px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;padding:24px}
+main{width:100%;max-width:360px}
+img{display:block;width:60px;height:60px;border-radius:14px}
+h1{font-size:24px;line-height:1.25;margin:20px 0 4px}
+p{margin:0;color:var(--secondo)}
+label{display:block;font-weight:600;margin:24px 0 6px}
+input[type=password],input[type=text]{width:100%;font:inherit;color:inherit;background:var(--carta);border:1px solid var(--bordo);border-radius:8px;padding:12px 14px}
+button{font:inherit;font-weight:600;width:100%;min-height:48px;margin-top:20px;border:0;border-radius:8px;background:var(--agente);color:var(--su-agente);cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid var(--agente);outline-offset:2px}
+.spunta{display:flex;align-items:center;gap:10px;font-weight:400;margin:14px 0 0;min-height:28px}
+.spunta input{width:20px;height:20px;accent-color:var(--agente);margin:0}
+#errore{color:var(--giu);margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <img src="icona-192.png" alt="">
+  <h1 id="titolo">Argo</h1>
+  <p id="stato" role="status">Apro la pagina…</p>
+  <form id="accesso" hidden>
+    <input type="text" name="username" value="argo" autocomplete="username" hidden>
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    <label class="spunta"><input type="checkbox" id="vedi"> Mostra la password</label>
+    <label class="spunta"><input type="checkbox" id="ricorda" checked> Ricordami su questo telefono</label>
+    <p id="errore" role="alert" hidden></p>
+    <button id="apri">Apri</button>
+  </form>
+</main>
+<script src="accesso.js"></script>
+</body>
+</html>
